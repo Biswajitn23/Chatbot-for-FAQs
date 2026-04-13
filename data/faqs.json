@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What is SmartHome Hub X?",
+    "answer": "SmartHome Hub X is a central device that connects and automates your smart lights, locks, cameras, and sensors from one app."
+  },
+  {
+    "question": "How do I set up SmartHome Hub X?",
+    "answer": "Plug in the hub, open the SmartHome app, tap Add Device, and follow on-screen pairing steps using your home Wi-Fi."
+  },
+  {
+    "question": "Does SmartHome Hub X work with Alexa or Google Assistant?",
+    "answer": "Yes. SmartHome Hub X supports both Alexa and Google Assistant. Enable the SmartHome skill/action and link your account."
+  },
+  {
+    "question": "Why is my hub offline?",
+    "answer": "Check power, confirm your router is online, and ensure the hub is within Wi-Fi range. Restart the hub and router if needed."
+  },
+  {
+    "question": "How can I reset SmartHome Hub X?",
+    "answer": "Press and hold the reset button for 10 seconds until the status light blinks red, then set it up again in the app."
+  },
+  {
+    "question": "Can I control devices when I am away from home?",
+    "answer": "Yes. Remote access is available through the SmartHome mobile app when your hub is connected to the internet."
+  },
+  {
+    "question": "Is there a monthly subscription fee?",
+    "answer": "Core automation features are free. Optional cloud video storage plans are available with monthly pricing."
+  },
+  {
+    "question": "How do I update the firmware?",
+    "answer": "Go to Settings > Hub > Firmware Update in the app. If an update is available, tap Update and keep the hub powered on."
+  },
+  {
+    "question": "What should I do if a device is not responding?",
+    "answer": "Check device battery or power, verify wireless range, and re-pair the device from the app if it remains unresponsive."
+  },
+  {
+    "question": "How many devices can I connect?",
+    "answer": "SmartHome Hub X supports up to 120 compatible devices, depending on network conditions and device type."
+  }
+]
