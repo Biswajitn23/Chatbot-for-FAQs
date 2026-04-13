@@ -38,5 +38,21 @@
   {
     "question": "How many devices can I connect?",
     "answer": "SmartHome Hub X supports up to 120 compatible devices, depending on network conditions and device type."
+  },
+  {
+    "question": "What is the warranty period for SmartHome Hub X?",
+    "answer": "SmartHome Hub X includes a 1-year limited warranty covering manufacturing defects under normal use."
+  },
+  {
+    "question": "How can I contact customer support?",
+    "answer": "Open the SmartHome app and go to Help > Contact Support, or email support@smarthome.example for assistance."
+  },
+  {
+    "question": "Can I return SmartHome Hub X?",
+    "answer": "Yes. Returns are accepted within 30 days of delivery if the product is in good condition with original accessories."
+  },
+  {
+    "question": "How long does delivery take?",
+    "answer": "Standard delivery usually takes 3 to 7 business days, depending on your location and shipping option."
   }
 ]

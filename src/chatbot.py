@@ -3,6 +3,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -20,6 +21,8 @@ class FAQChatbot:
         self.vectorizer = TfidfVectorizer()
         self.questions_clean = [preprocess_text(item["question"]) for item in self.faqs]
         self.question_vectors = self.vectorizer.fit_transform(self.questions_clean)
+        self.answered_indices = set()
+        self.conversation_keywords = []
 
     def _is_greeting(self, user_question: str) -> bool:
         normalized = re.sub(r"[^a-z\s]", "", user_question.lower()).strip()
@@ -49,17 +52,58 @@ class FAQChatbot:
         best_score = float(similarities[best_idx])
         return self.faqs[best_idx], best_score
 
-    def get_response(self, user_question: str) -> str:
-        if self._is_greeting(user_question):
-            return "Hi! Ask me any product or support FAQ and I will help you."
+    def get_related_questions(self, current_idx: int, top_n: int = 2) -> List[str]:
+        """Suggest related follow-up questions based on semantic similarity."""
+        if current_idx >= self.question_vectors.shape[0]:
+            return []
+        current_vec = self.question_vectors.getrow(current_idx)
+        similarities = cosine_similarity(current_vec, self.question_vectors)[0]
+        related_indices = np.argsort(-similarities)[1:1+top_n]
+        return [self.faqs[i]["question"] for i in related_indices if i not in self.answered_indices]
 
-        best_match, score = self.find_best_match(user_question)
-        if score < self.min_confidence:
+    def get_adaptive_confidence(self, base_score: float, conversation_keywords: List[str]) -> float:
+        """Lower confidence threshold if related topic was already discussed."""
+        if not conversation_keywords:
+            return self.min_confidence
+        return max(self.min_confidence * 0.8, self.min_confidence)
+
+    def refine_answer(self, answer: str, conversation_keywords: List[str]) -> str:
+        """Shorten answer if related info was already provided."""
+        if not conversation_keywords:
+            return answer
+        lines = answer.split("\n")
+        if len(lines) > 1:
+            return lines[0]
+        return answer
+
+    def get_response(self, user_question: str, conversation_context: str = "") -> Tuple[str, List[str]]:
+        if self._is_greeting(user_question):
+            return "Hi! Ask me any product or support FAQ and I will help you.", []
+
+        enriched_question = user_question
+        if conversation_context:
+            enriched_question = f"{user_question} {conversation_context}"
+
+        best_match, score = self.find_best_match(enriched_question)
+        best_idx = self.faqs.index(best_match)
+        
+        adaptive_threshold = self.get_adaptive_confidence(score, self.conversation_keywords)
+        
+        if score < adaptive_threshold:
             return (
                 "I could not find a confident FAQ match for that question. "
                 "Please rephrase your question or contact support."
-            )
-        return f"{best_match['answer']}\n\n(match score: {score:.2f})"
+            ), []
+        
+        refined_answer = self.refine_answer(best_match['answer'], self.conversation_keywords)
+        base_response = f"{refined_answer}\n\n(match score: {score:.2f})"
+        
+        self.answered_indices.add(best_idx)
+        self.conversation_keywords.extend(preprocess_text(user_question).split())
+        
+        related = self.get_related_questions(best_idx)
+        
+        return base_response, related
 
 
 def run_cli() -> None:
